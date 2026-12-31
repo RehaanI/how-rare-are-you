@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How rare are you?</title>
+<meta name="description" content="Answer eight quick questions and see how many of the world’s 8.3 billion people are like you.">
+<meta property="og:title" content="How rare are you?">
+<meta property="og:description" content="Eight quick questions. 8.3 billion people. See how many are left.">
+<meta property="og:url" content="https://rehaani.github.io/how-rare-are-you/">
+<meta property="og:image" content="https://rehaani.github.io/how-rare-are-you/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How rare are you? A dark globe covered in coloured dots.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c8b4ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232b0b3f'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ff7a2f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Instrument+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="start">
+<canvas id="globe" aria-hidden="true"></canvas>
+
+<main>
+  <section id="start">
+    <h1>How rare are you?</h1>
+    <p class="lead">Every dot is about 3 million people. Answer eight quick questions and watch everyone who isn’t like you go dark.</p>
+    <button class="primary" id="begin">Start</button>
+    <p class="small">Your answers stay in your browser.</p>
+  </section>
+
+  <section id="quiz" hidden>
+    <p class="count"><strong id="count"></strong> <span id="count-label"></span></p>
+    <h2 id="question" tabindex="-1"></h2>
+    <p id="hint" class="small"></p>
+    <div id="options" role="group" aria-labelledby="question"></div>
+    <div class="nav">
+      <button class="quiet" id="back">Back</button>
+      <span id="progress"></span>
+      <button class="quiet" id="skip">Not sure, skip</button>
+    </div>
+  </section>
+
+  <section id="result" hidden>
+    <h2 id="result-title" tabindex="-1"><span id="percent"></span> <span class="of">of people are like you</span></h2>
+    <p class="lead" id="summary"></p>
+    <p id="rarest"></p>
+    <div class="actions">
+      <button class="primary" id="share">Share my result</button>
+      <button class="quiet" id="again">Play again</button>
+    </div>
+    <p id="share-status" class="small" role="status"></p>
+  </section>
+
+  <details>
+    <summary>Where these numbers come from</summary>
+    <p>This is an estimate for fun, not a measurement. Nobody has surveyed the whole world on all eight questions at once.</p>
+    <ul>
+      <li><b>Sex and age:</b> United Nations projections for 2026, via <a href="https://www.populationpyramid.net/world/2026/">PopulationPyramid.net</a>.</li>
+      <li><b>Height:</b> world averages of 171 cm for men and 159 cm for women, with the typical spread around them, from <a href="https://ourworldindata.org/human-height">Our World in Data</a>. Adults only, so under-20s skip this question. The spread comes mostly from richer countries.</li>
+      <li><b>Handedness:</b> 10.6% left-handed and 9.3% mixed, from a <a href="https://research-portal.st-andrews.ac.uk/en/publications/human-handedness-a-meta-analysis/">2020 review of 2.4 million people</a>.</li>
+      <li><b>Blood type:</b> our own average of <a href="https://en.wikipedia.org/wiki/Blood_type_distribution_by_country">national figures for 119 countries</a>, weighted by population.</li>
+      <li><b>Eye colour (rough):</b> rounded from <a href="https://www.worldatlas.com/society/the-world-s-population-by-eye-color.html">popular worldwide estimates</a>, which disagree with each other.</li>
+      <li><b>Hair colour (rough):</b> rounded from <a href="https://www.worldatlas.com/articles/what-percentage-of-the-world-s-population-has-brown-hair.html">popular worldwide estimates</a> too.</li>
+      <li><b>Colour blindness (rough):</b> 5% of men and 0.4% of women. <a href="https://pubmed.ncbi.nlm.nih.gov/22472762/">A 2012 review</a> found about 8% of European men and 4% to 6.5% of Chinese and Japanese men, so 5% is our middle estimate.</li>
+    </ul>
+    <p>Some traits go together. Height and colour blindness are worked out separately for each sex. Eye colour for blond and red hair uses a <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/HairEyeColor.html">1974 survey of 592 American students</a>. Everything else is treated as unrelated, although ancestry links hair, eyes, height and blood type. That can make you look rarer or more common than you are.</p>
+  </details>
+</main>
+
+<noscript><p>This quiz needs JavaScript to run.</p></noscript>
+<script src="rarity.js"></script>
+<script src="globe.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
