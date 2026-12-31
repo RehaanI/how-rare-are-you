@@ -17,9 +17,11 @@
     [114,-22,122,-18,130,-12,136,-12,136,-16,140,-17,142,-11,146,-19,153,-26,150,-37,140,-38,135,-34,130,-32,118,-35,115,-34],
     [173,-35,178,-38,174,-41,167,-46,171,-46,173,-41],
   ];
-  const COLOURS = ['#ff7a2f', '#ffffff', '#ff9ecb', '#ffd23f', '#5fe0c0'];
+  const COLOURS = ['#ffc928', '#ffffff', '#8fe3c0', '#ffb3d1', '#8fd0ff'];
   const TILT = 0.35;
-  const DARK = '#4d2468';
+  // Meat colour for each doneness step in app.js, well done first. The last one is a cow.
+  const MEAT = [[92, 48, 28], [138, 74, 48], [180, 82, 72], [212, 74, 86], [226, 48, 74], [122, 42, 118], [255, 255, 255]];
+  const COW = MEAT.length - 1;
 
   const inside = (lon, lat, p) => {
     let hit = false;
@@ -52,8 +54,7 @@
 
   const canvas = document.getElementById('globe');
   const ctx = canvas.getContext('2d');
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let size = 0, lit = dots.length, facing = false, frame = 0, last = 0;
+  let size = 0, lit = dots.length, level = 0, meat = [...MEAT[0]], char = 1, spin = 0, goal = 0, drop = 0, facing = false, frame = 0, last = 0;
   let turn = -0.3; // longitude facing the viewer
 
   function draw(now) {
@@ -61,35 +62,68 @@
     const dt = Math.min(50, now - last);
     last = now;
     if (facing) {
-      const gap = Math.atan2(Math.sin(dots[0].lon - turn), Math.cos(dots[0].lon - turn));
-      turn += still.matches ? gap : gap * Math.min(1, dt / 500);
-    } else if (!still.matches) turn += dt * 0.00012;
+      turn += (goal + (Motion.still ? 0 : Math.sin(now / 900) * 0.12) - turn) * (Motion.still ? 1 : Math.min(1, dt / 450));
+      if (Motion.still) drop = 0;
+      else if (Math.abs(goal - turn) < 0.4) drop *= Math.exp(-dt / 110); // the flag lands once you're in view
+    } else if (!Motion.still) { turn += dt * (0.00045 + spin); spin *= Math.exp(-dt / 700); }
 
     const c = size / 2, R = c * 0.97, cosT = Math.cos(TILT), sinT = Math.sin(TILT);
     ctx.clearRect(0, 0, size, size);
-    ctx.fillStyle = '#2b0b3f';
-    ctx.beginPath(); ctx.arc(c, c, R, 0, 7); ctx.fill();
+    const ease = Motion.still ? 1 : Math.min(1, dt / 350);
+    meat = meat.map((v, i) => v + (MEAT[level][i] - v) * ease);
+    char += (Math.max(0, 1 - level / 4) - char) * ease;
+    ctx.save();
+    ctx.fillStyle = `rgb(${meat})`;
+    ctx.beginPath(); ctx.arc(c, c, R, 0, 7); ctx.fill(); ctx.clip();
+    ctx.strokeStyle = `rgba(30,10,5,${char * 0.45})`; // grill marks, gone once it's rare
+    ctx.lineWidth = R * 0.09;
+    for (let k = -3; k <= 3; k++) {
+      ctx.beginPath();
+      ctx.moveTo(c + (k * 0.42 - 0.5) * R, c + R);
+      ctx.lineTo(c + (k * 0.42 + 0.5) * R, c - R);
+      ctx.stroke();
+    }
+    ctx.restore();
 
-    const dot = (d, radius, colour) => {
+    const dot = (d, radius, colour, lift = 1) => {
       const x = d.r * Math.sin(d.lon - turn), z = d.r * Math.cos(d.lon - turn);
       const depth = z * cosT + d.y * sinT;
       if (depth < 0.04) return;
       ctx.fillStyle = colour;
       ctx.beginPath();
-      ctx.arc(c + x * R, c - (d.y * cosT - z * sinT) * R, radius * (0.45 + 0.55 * depth), 0, 7);
+      ctx.arc(c + x * R * lift, c - (d.y * cosT - z * sinT) * R * lift, radius * (0.45 + 0.55 * depth), 0, 7);
       ctx.fill();
     };
     const base = R * 0.0115;
     for (let i = dots.length - 1; i > 0; i--) {
-      const d = dots[i], goal = i < lit ? 1 : 0;
-      d.on = still.matches ? goal : d.on + (goal - d.on) * Math.min(1, dt / (150 + i % 13 * 60));
-      if (d.on < 0.5) dot(d, base * 0.55, DARK);
-      if (d.on > 0.05) dot(d, base * d.on, d.colour);
+      const d = dots[i], want = i < lit ? 1 : 0;
+      d.on = Motion.still ? want : d.on + (want - d.on) * Math.min(1, dt / (150 + i % 13 * 60));
+      if (d.on < 0.5) level === COW ? dot(d, base * 1.9, '#221418') : dot(d, base * 0.5, 'rgba(30,5,10,.4)');
+      if (d.on > 0.05) dot(d, base * (d.on + (1 - d.on) * d.on * 3), d.colour, 1 + (1 - d.on) * 0.3); // swells and flies off as it goes
     }
-    if (facing) dot(dots[0], base * 4.5, 'rgba(255,122,47,.35)');
-    dot(dots[0], base * (facing ? 2.2 : 1), dots[0].colour);
+    dot(dots[0], base, dots[0].colour);
+    if (facing && drop < 0.98) flag(dots[0], c, R, cosT, sinT);
 
-    if (!still.matches) wake();
+    if (!Motion.still) wake();
+  }
+  // A cocktail-stick flag marking your spot.
+  function flag(d, c, R, cosT, sinT) {
+    const z = d.r * Math.cos(d.lon - turn);
+    if (z * cosT + d.y * sinT < 0.1) return;
+    const x = c + d.r * Math.sin(d.lon - turn) * R, y = c - (d.y * cosT - z * sinT) * R - drop * R * 1.5;
+    const top = y - R * 0.34, h = R * 0.17, w = R * 0.36;
+    ctx.strokeStyle = '#3b0a12';
+    ctx.lineWidth = R * 0.016;
+    ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, top); ctx.stroke();
+    ctx.fillStyle = '#ffc928';
+    ctx.beginPath();
+    ctx.moveTo(x, top); ctx.lineTo(x + w, top); ctx.lineTo(x + w * 0.84, top + h / 2); ctx.lineTo(x + w, top + h); ctx.lineTo(x, top + h);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#3b0a12';
+    ctx.font = `${h * 0.72}px Shrikhand, Georgia, serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('You', x + w * 0.42, top + h * 0.53);
   }
   function wake() { if (!frame) frame = requestAnimationFrame(draw); }
 
@@ -99,11 +133,19 @@
     size = canvas.width = canvas.height = Math.round(px);
     wake();
   }).observe(canvas);
-  still.addEventListener('change', wake);
+  canvas.addEventListener('pointerdown', () => { spin = 0.012; }); // poke it and it spins
 
   window.Globe = {
-    show(share, faceYou = false) {
+    wake,
+    show(share, step, faceYou = false) {
+      level = step;
       lit = Math.max(1, Math.round(share * dots.length));
+      if (faceYou) {
+        // Two full spins, then stop on your dot.
+        const gap = Math.atan2(Math.sin(dots[0].lon - turn), Math.cos(dots[0].lon - turn));
+        goal = turn + gap + 4 * Math.PI;
+        drop = 1;
+      } else spin = 0.004;
       facing = faceYou;
       wake();
     },

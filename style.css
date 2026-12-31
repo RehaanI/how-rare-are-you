@@ -1,66 +1,141 @@
 :root {
-  --lilac: #c8b4ff;
-  --pale: #ece4ff;
-  --plum: #2b0b3f;
-  --tangerine: #ff7a2f;
-  --display: "Bagel Fat One", "Arial Rounded MT Bold", system-ui, sans-serif;
-  --body: "Instrument Sans", system-ui, sans-serif;
+  --pad: #fff6d2;
+  --rule: #ecd793;
+  --gravy: #3b0a12;
+  --ketchup: #cf1430;
+  --mustard: #ffc928;
+  --display: "Shrikhand", "Cooper Black", Georgia, serif;
+  --body: "Grandstander", "Comic Sans MS", system-ui, sans-serif;
+  --pad-x: 2.25rem;
+  --ticket: min(33rem, 41vw);
+  --inner: calc(var(--ticket) - 2 * var(--pad-x));
 }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
+/* Gingham tablecloth */
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--lilac);
-  color: var(--plum);
-  font: 400 1.125rem/1.5 var(--body);
+  background: #fffafa url(cloth.svg);
+  color: var(--gravy);
+  font: 500 1.125rem/1.4 var(--body);
   overflow-x: hidden;
 }
 
-/* Desktop: the globe sits still and runs off the right edge while the text scrolls. */
-#globe {
+/* Things on the table, behind everything else */
+#table { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+.food { position: absolute; filter: drop-shadow(.35rem .5rem .35rem #5a0a1866); }
+#lemon { width: 11rem; left: -3.25rem; top: -3.25rem; }
+#ants svg {
+  position: absolute;
+  bottom: .2rem;
+  left: 0;
+  width: 2.4rem;
+  translate: calc(100vw - var(--i) * 13.5vw - 5vw) 0;
+}
+
+/* Two places where hands bring and take food. Each arm reaches in from its own bottom edge. */
+.serving { position: fixed; width: 7rem; aspect-ratio: 1; pointer-events: none; }
+.serving .food { inset: 0; width: 100%; }
+.serving:first-child { left: 47vw; top: 4.5rem; rotate: 196deg; }
+.serving:last-child { left: 46.5vw; bottom: 6rem; rotate: -8deg; }
+.arm { position: absolute; top: 30%; left: -5%; width: 118%; filter: drop-shadow(.7rem .9rem .6rem #5a0a1859); }
+
+/* Late sun from the top left, falling off towards the far corner */
+#light {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(75vmax 60vmax at 12% -8%, #ffe9a880, #ffdf8a33 45%, #0000 75%),
+    radial-gradient(130vmax 110vmax at 20% 5%, #0000 50%, #4a051270 100%);
+}
+
+/* Leaf shadows fall on the cloth and plate, but not the pad, so text stays clear. */
+#shade { position: fixed; inset: 0; overflow: hidden; pointer-events: none; opacity: .2; }
+#shade svg { position: absolute; top: 0; width: max(62vw, 34rem); filter: blur(5px); }
+#shade svg:first-child { left: 0; transform-origin: 0 0; }
+#shade svg:last-child { right: 0; transform-origin: 100% 0; }
+
+/* The plate stays put on desktop while the order pad scrolls. */
+#plate {
   position: fixed;
   top: 50%;
-  right: -22vmin;
-  width: min(104vmin, 62vw);
+  right: -18vmin;
+  width: min(112vmin, 64vw);
   aspect-ratio: 1;
   transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff 73%, #e3dcda 74%, #fff 77%, #fff 90%, var(--ketchup) 90.5% 93%, #fff 93.5%);
+  box-shadow: 1.5rem 2.25rem 3rem #5a0a1880, .3rem .5rem .6rem #5a0a1859;
+}
+#globe {
+  position: absolute;
+  inset: 13%;
+  width: 74%;
+  height: 74%;
+  border-radius: 50%;
+  cursor: pointer;
 }
 
 main {
   position: relative;
-  --column: min(34rem, 38vw);
-  width: var(--column);
+  width: var(--ticket);
   min-height: 100dvh;
-  margin-left: clamp(1.25rem, 6vw, 6rem);
-  padding: 3rem 0 2rem;
-  display: flex;
-  flex-direction: column;
+  margin-left: clamp(1rem, 5vw, 6rem);
+  padding: 2rem 0;
+  display: grid;
+  grid-template: 1fr auto / minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  pointer-events: none; /* lets taps reach the globe around the pad */
 }
-section { margin-block: auto; }
+
+#controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+#controls button {
+  padding: .55rem 1.1rem .45rem;
+  border: 0;
+  border-radius: 99px;
+  background: #fff;
+  font-size: 1rem;
+  pointer-events: auto;
+}
+
+/* A diner order pad with a torn bottom edge */
+#pad { filter: drop-shadow(.6rem .9rem 1.1rem #5a0a1873); pointer-events: auto; }
+#paper {
+  padding: 2.25rem var(--pad-x) 2.75rem;
+  background: var(--pad);
+  border-top: .7rem solid var(--ketchup);
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / 1.4rem 100%;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / 1.4rem 100%;
+}
 
 h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1; margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(3.5rem, 9vw, 8rem); line-height: .9; }
-h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
+h1 { font-size: calc(var(--inner) / 5.2); line-height: 1; white-space: nowrap; color: var(--ketchup); }
+h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
 h2:focus { outline: none; }
 p { margin: 1rem 0; }
-.lead { font-size: 1.3rem; line-height: 1.45; margin-block: 1.5rem; }
+.lead { font-size: 1.3rem; line-height: 1.35; }
 .small { font-size: 1rem; }
 a { color: inherit; }
 
-button { font: 600 1.125rem/1.25 var(--body); color: var(--plum); cursor: pointer; }
-:is(button, a, summary):focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+button { font: 700 1.125rem/1.2 var(--body); color: var(--gravy); cursor: pointer; }
+:is(button, a, summary):focus-visible { outline: 3px solid var(--gravy); outline-offset: 3px; }
 
 .primary {
-  padding: 1rem 2.25rem;
+  padding: 1rem 1.9rem .85rem;
   border: 0;
   border-radius: 99px;
-  background: var(--plum);
+  background: var(--ketchup);
   color: #fff;
+  font-size: 1.25rem;
+  transition: background .2s, scale .2s;
 }
-.primary:hover { background: #48176a; }
+.primary:hover { background: #a80d25; }
+.primary:active { scale: .96; }
 .quiet {
   padding: .75rem 0;
   border: 0;
@@ -69,64 +144,125 @@ button { font: 600 1.125rem/1.25 var(--body); color: var(--plum); cursor: pointe
   text-underline-offset: .2em;
 }
 
-.count { margin: 0 0 2.5rem; }
+.count { margin: 0 0 1.75rem; }
 .count strong {
   display: block;
-  font: 400 clamp(2.75rem, 5.5vw, 4.75rem)/1 var(--display);
-  font-variant-numeric: tabular-nums;
+  font: 400 clamp(2.5rem, 4.6vw, 4rem)/1.1 var(--display);
+  color: var(--ketchup);
 }
-#hint { margin: .5rem 0 0; }
+#hint { margin: .4rem 0 0; }
 #hint:empty { display: none; }
+#dots { display: block; width: 15rem; margin: 1rem auto 0; }
 
+/* Answers are lines on the pad, ticked in red pen. */
 #options {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: .6rem;
-  margin: 1.5rem 0 1rem;
+  gap: 0 1.25rem;
+  margin: 1rem 0 .75rem;
 }
 #options button {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1.5rem 1fr auto;
   align-items: center;
-  gap: 0 .7rem;
-  min-height: 3.75rem;
-  padding: .6rem 1.1rem;
-  border: 2px solid var(--plum);
-  border-radius: 1rem;
-  background: var(--pale);
+  gap: 0 .75rem;
+  min-height: 3.6rem;
+  padding: .4rem .25rem;
+  border: 0;
+  border-bottom: 2px solid var(--rule);
+  background: none;
   text-align: left;
+  transition: background .2s;
 }
-#options button:hover { background: #fff; }
-#options button[aria-pressed="true"] { background: var(--plum); color: #fff; }
-#options small { font-weight: 400; font-size: 1rem; }
-.swatch { width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 2px solid var(--plum); }
-[aria-pressed="true"] .swatch { border-color: #fff; }
+#options button:hover { background: #ffe27a; }
+#options small { display: block; font-weight: 500; font-size: 1rem; }
+.box { width: 1.5rem; height: 1.5rem; border: 2px solid var(--gravy); border-radius: .2rem; background: #fff; }
+.box svg { display: block; width: 2.3rem; margin: -.85rem 0 0 -.15rem; overflow: visible; }
+.box path { fill: none; stroke: var(--ketchup); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60; stroke-dashoffset: 60; }
+[aria-pressed="true"] .box path { stroke-dashoffset: 0; transition: stroke-dashoffset .25s ease-out; }
+.swatch { width: 1.4rem; height: 1.4rem; border-radius: 50%; }
 
 .nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 
+/* The verdict lands like a rubber stamp. */
+#doneness {
+  display: block;
+  width: fit-content;
+  margin: .5rem 0 1.5rem;
+  padding: .3em .5em .2em;
+  border: 5px solid var(--ketchup);
+  border-radius: .3em;
+  color: var(--ketchup);
+  font-size: min(4rem, var(--inner) / 9.2);
+  white-space: nowrap;
+  rotate: -3deg;
+}
+.motion #doneness { animation: stamp .35s .35s cubic-bezier(.5, 0, .3, 1) backwards; }
+@keyframes stamp { from { scale: 1.6; opacity: 0; } }
+#verdict { margin: 0; font-size: 1.3rem; }
 /* Shrinks as the number gets longer (--length is its character count). */
-#percent { display: block; font-size: min(8.5rem, var(--column) / (var(--length) * .7)); line-height: .95; white-space: nowrap; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; margin-top: 2rem; }
+#percent { display: block; font: 400 min(4.25rem, var(--inner) / (var(--length) * .76))/1.05 var(--display); white-space: nowrap; }
+#summary { margin: .5rem 0 1.25rem; }
 
-details { margin-top: 2.5rem; font-size: 1rem; }
-summary { width: fit-content; cursor: pointer; font-weight: 600; }
+#receipt { margin: 0; padding: 0; list-style: none; border-top: 2px dashed var(--gravy); }
+#receipt li { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem .4rem .15rem; border-bottom: 2px solid var(--rule); }
+#receipt li:first-child { background: var(--mustard); font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; margin-top: 1.5rem; }
+
+details { margin-top: 1.5rem; font-size: 1rem; }
+summary { width: fit-content; cursor: pointer; font-weight: 700; }
 details ul { padding-left: 1.2rem; }
 details li { margin: .5rem 0; }
 body[data-screen="quiz"] details { display: none; }
 
-/* Phones and portrait tablets: the globe rises from the top edge instead. */
+#steam {
+  position: absolute;
+  left: 25%;
+  top: 2%;
+  width: 50%;
+  overflow: visible;
+  pointer-events: none;
+  transition: opacity .8s;
+  filter: blur(5px);
+}
+#steam path { fill: none; stroke: #fff; stroke-width: 16; stroke-linecap: round; opacity: 0; }
+
+/* .motion is set by motion.js */
+.motion #plate { animation: serve 1.4s cubic-bezier(.16, 1, .3, 1) backwards; }
+@keyframes serve { from { translate: var(--from, 70vw 0); rotate: 90deg; } }
+
+.motion #pad { animation: settle .9s .25s cubic-bezier(.16, 1, .3, 1) backwards; }
+@keyframes settle { from { translate: 0 3rem; opacity: 0; } }
+
+.motion #steam path { animation: steam 4s linear infinite; }
+.motion #steam path:nth-child(2) { animation-delay: -1.4s; }
+.motion #steam path:nth-child(3) { animation-delay: -2.7s; }
+@keyframes steam {
+  from { translate: 0 60px; opacity: 0; }
+  40% { opacity: .5; }
+  to { translate: 0 -70px; opacity: 0; }
+}
+
+.motion #shade svg { animation: sway 9s ease-in-out infinite alternate; }
+.motion #shade svg:last-child { animation-duration: 11s; animation-delay: -4s; }
+@keyframes sway { from { transform: rotate(-3deg) scale(1.04); } to { transform: rotate(3.5deg) scale(1.08); } }
+
+.motion #ants svg { animation: march 36s linear infinite, waddle .9s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -4.5s), calc(var(--i) * -.37s); }
+@keyframes march { from { translate: 104vw 0; } to { translate: -3.5rem 0; } }
+@keyframes waddle { from { transform: translateY(-2px) rotate(-5deg); } to { transform: translateY(3px) rotate(5deg); } }
+.motion .legs { animation: scuttle .22s linear infinite alternate; transform-origin: 31px 23px; }
+@keyframes scuttle { from { transform: skewX(-14deg); } to { transform: skewX(14deg); } }
+
+.motion #receipt li { animation: print .5s calc(.5s + var(--i) * .08s) cubic-bezier(.16, 1, .3, 1) backwards; }
+@keyframes print { from { opacity: 0; translate: 0 .75rem; } }
+
+/* Phones and portrait tablets: the plate hangs off the top edge instead. */
 @media (max-width: 900px) {
-  #globe {
-    position: absolute;
-    top: 0;
-    right: auto;
-    left: 50%;
-    width: min(100vw, 62dvh);
-    transform: translate(-50%, -46%);
-  }
-  main { --column: calc(100vw - 2.5rem); margin-inline: 1.25rem; padding-top: min(56vw, 35dvh); }
-  section { margin-block: 0 auto; }
-  h1 { font-size: clamp(3.25rem, 17vw, 6rem); }
-  .count { margin-bottom: 1.25rem; }
-  #options { margin-top: 1rem; }
+  :root { --pad-x: 1.25rem; --ticket: min(36rem, 100vw - 1.5rem); --plate: min(100vw, 58dvh); }
+  #lemon, .serving:first-child, #ants svg:nth-child(even) { display: none; }
+  .serving:last-child { left: auto; right: 1rem; bottom: 3.75rem; width: 5.5rem; }
+  #plate { --from: 0 -70vh; position: absolute; top: 0; right: auto; left: 50%; width: var(--plate); transform: translate(-50%, -38%); }
+  main { margin-inline: auto; padding: calc(var(--plate) * .54) 0 1.5rem; align-items: start; }
+  #paper { padding-top: 1.25rem; }
+  .count { margin-bottom: 1rem; }
 }

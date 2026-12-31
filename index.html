@@ -4,38 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How rare are you?</title>
-<meta name="description" content="Answer eight quick questions and see how many of the world’s 8.3 billion people are like you.">
+<meta name="description" content="Answer fourteen quick questions and see how many of the world’s 8.3 billion people are like you.">
 <meta property="og:title" content="How rare are you?">
-<meta property="og:description" content="Eight quick questions. 8.3 billion people. See how many are left.">
+<meta property="og:description" content="Fourteen quick questions. 8.3 billion people. Find out if you’re well done or still mooing.">
 <meta property="og:url" content="https://rehaani.github.io/how-rare-are-you/">
 <meta property="og:image" content="https://rehaani.github.io/how-rare-are-you/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="How rare are you? A dark globe covered in coloured dots.">
+<meta property="og:image:alt" content="How rare are you? The Earth served on a dinner plate.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#c8b4ff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232b0b3f'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ff7a2f'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#d9384a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23e2304a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Instrument+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700&family=Shrikhand&display=swap">
 <link rel="stylesheet" href="style.css">
+<script src="motion.js"></script>
 </head>
 <body data-screen="start">
-<canvas id="globe" aria-hidden="true"></canvas>
+<div id="table" aria-hidden="true">
+  <svg id="lemon" class="food" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#f7c325"/><circle cx="60" cy="60" r="49" fill="#fff8d8"/><g fill="#ffdb54"><path transform="rotate(0 60 60)" d="M60 54L47 22Q60 12 73 22Z"/><path transform="rotate(40 60 60)" d="M60 54L47 22Q60 12 73 22Z"/><path transform="rotate(80 60 60)" d="M60 54L47 22Q60 12 73 22Z"/><path transform="rotate(120 60 60)" d="M60 54L47 22Q60 12 73 22Z"/><path transform="rotate(160 60 60)" d="M60 54L47 22Q60 12 73 22Z"/><path transform="rotate(200 60 60)" d="M60 54L47 22Q60 12 73 22Z"/><path transform="rotate(240 60 60)" d="M60 54L47 22Q60 12 73 22Z"/><path transform="rotate(280 60 60)" d="M60 54L47 22Q60 12 73 22Z"/><path transform="rotate(320 60 60)" d="M60 54L47 22Q60 12 73 22Z"/></g></svg>
+  <div id="ants"></div>
+</div>
+<div id="plate" aria-hidden="true"><canvas id="globe"></canvas>
+  <svg id="steam" viewBox="0 0 300 200"><path d="M60 200c-30-40 30-60 0-100s30-60 0-100"/><path d="M150 200c-30-40 30-60 0-100s30-60 0-100"/><path d="M240 200c-30-40 30-60 0-100s30-60 0-100"/></svg>
+</div>
+<div id="servings" aria-hidden="true"><div class="serving"></div><div class="serving"></div></div>
+<div id="shade" aria-hidden="true">
+  <svg viewBox="0 0 800 600" fill="#4a0512"><path d="M-20 60L41 72L103 78L163 93L224 105L285 111L345 126L404 148L461 172L515 203L566 237L617 272" fill="none" stroke="#4a0512" stroke-width="6"/><path transform="translate(41 72) rotate(-51) scale(1.25)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(41 72) rotate(56) scale(1.25)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(103 78) rotate(-56) scale(1.20)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(103 78) rotate(52) scale(1.20)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(163 93) rotate(-31) scale(1.16)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(163 93) rotate(68) scale(1.16)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(224 105) rotate(-41) scale(1.11)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(224 105) rotate(53) scale(1.11)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(285 111) rotate(-55) scale(1.07)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(285 111) rotate(47) scale(1.07)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(345 126) rotate(-30) scale(1.02)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(345 126) rotate(69) scale(1.02)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(404 148) rotate(-39) scale(0.98)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(404 148) rotate(63) scale(0.98)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(461 172) rotate(-23) scale(0.93)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(461 172) rotate(79) scale(0.93)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(515 203) rotate(-32) scale(0.89)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(515 203) rotate(81) scale(0.89)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(566 237) rotate(-18) scale(0.84)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(566 237) rotate(74) scale(0.84)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(617 272) rotate(-28) scale(0.80)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(617 272) rotate(93) scale(0.80)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(617 272) rotate(34) scale(0.90)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path d="M140 -30L165 23L182 78L193 135L202 192L212 249L229 305L245 361L251 418" fill="none" stroke="#4a0512" stroke-width="6"/><path transform="translate(165 23) rotate(14) scale(1.25)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(165 23) rotate(108) scale(1.25)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(182 78) rotate(22) scale(1.19)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(182 78) rotate(130) scale(1.19)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(193 135) rotate(27) scale(1.12)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(193 135) rotate(125) scale(1.12)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(202 192) rotate(28) scale(1.06)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(202 192) rotate(121) scale(1.06)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(212 249) rotate(35) scale(1.00)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(212 249) rotate(116) scale(1.00)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(229 305) rotate(24) scale(0.94)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(229 305) rotate(116) scale(0.94)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(245 361) rotate(22) scale(0.88)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(245 361) rotate(119) scale(0.88)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(251 418) rotate(24) scale(0.81)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(251 418) rotate(130) scale(0.81)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(251 418) rotate(84) scale(0.90)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/></svg>
+  <svg viewBox="0 0 800 600" fill="#4a0512"><path d="M820 -20L795 35L772 90L747 144L727 201L705 257L687 314L665 370L638 424L614 478" fill="none" stroke="#4a0512" stroke-width="6"/><path transform="translate(795 35) rotate(65) scale(1.25)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(795 35) rotate(157) scale(1.25)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(772 90) rotate(67) scale(1.19)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(772 90) rotate(157) scale(1.19)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(747 144) rotate(73) scale(1.14)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(747 144) rotate(153) scale(1.14)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(727 201) rotate(50) scale(1.08)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(727 201) rotate(163) scale(1.08)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(705 257) rotate(53) scale(1.03)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(705 257) rotate(156) scale(1.03)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(687 314) rotate(55) scale(0.97)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(687 314) rotate(145) scale(0.97)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(665 370) rotate(69) scale(0.92)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(665 370) rotate(171) scale(0.92)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(638 424) rotate(75) scale(0.86)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(638 424) rotate(153) scale(0.86)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(614 478) rotate(73) scale(0.81)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(614 478) rotate(169) scale(0.81)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(614 478) rotate(114) scale(0.90)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path d="M520 -30L538 23L550 78L562 133L565 188L575 244L586 298" fill="none" stroke="#4a0512" stroke-width="6"/><path transform="translate(538 23) rotate(30) scale(1.25)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(538 23) rotate(122) scale(1.25)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(550 78) rotate(21) scale(1.17)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(550 78) rotate(118) scale(1.17)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(562 133) rotate(17) scale(1.08)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(562 133) rotate(123) scale(1.08)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(565 188) rotate(30) scale(1.00)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(565 188) rotate(122) scale(1.00)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(575 244) rotate(20) scale(0.92)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(575 244) rotate(135) scale(0.92)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(586 298) rotate(22) scale(0.83)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(586 298) rotate(117) scale(0.83)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/><path transform="translate(586 298) rotate(79) scale(0.90)" d="M0 0C14-22 50-26 78 0C50 26 14 22 0 0Z"/></svg>
+</div>
+<div id="light" aria-hidden="true"></div>
 
 <main>
+<div id="pad"><div id="paper"><div id="slip">
   <section id="start">
-    <h1>How rare are you?</h1>
-    <p class="lead">Every dot is about 3 million people. Answer eight quick questions and watch everyone who isn’t like you go dark.</p>
-    <button class="primary" id="begin">Start</button>
+    <h1>How rare<br> are you?</h1>
+    <p class="lead">Answer fourteen quick questions and we’ll tell you how done you are, from well done to still mooing.</p>
+    <p>Each dot on the plate is about 3 million people. Everyone who isn’t like you gets eaten.</p>
+    <button class="primary" id="begin">Take my order</button>
     <p class="small">Your answers stay in your browser.</p>
   </section>
 
   <section id="quiz" hidden>
     <p class="count"><strong id="count"></strong> <span id="count-label"></span></p>
+    <div id="card">
     <h2 id="question" tabindex="-1"></h2>
     <p id="hint" class="small"></p>
+    <canvas id="dots" role="img" aria-label="A circle of coloured dots with a number hidden in it"></canvas>
     <div id="options" role="group" aria-labelledby="question"></div>
+    </div>
     <div class="nav">
       <button class="quiet" id="back">Back</button>
       <span id="progress"></span>
@@ -44,35 +62,42 @@
   </section>
 
   <section id="result" hidden>
-    <h2 id="result-title" tabindex="-1"><span id="percent"></span> <span class="of">of people are like you</span></h2>
-    <p class="lead" id="summary"></p>
-    <p id="rarest"></p>
+    <h2 id="result-title" tabindex="-1">You’re <span id="doneness"></span></h2>
+    <p id="verdict"><span id="percent"></span> of people are like you</p>
+    <p id="summary"></p>
+    <ul id="receipt" aria-label="Your rarest answers"></ul>
     <div class="actions">
       <button class="primary" id="share">Share my result</button>
-      <button class="quiet" id="again">Play again</button>
+      <button class="quiet" id="again">Order again</button>
     </div>
     <p id="share-status" class="small" role="status"></p>
   </section>
 
   <details>
     <summary>Where these numbers come from</summary>
-    <p>This is an estimate for fun, not a measurement. Nobody has surveyed the whole world on all eight questions at once.</p>
+    <p>This is an estimate for fun, not a measurement. Nobody has surveyed the whole world on all these questions at once.</p>
     <ul>
       <li><b>Sex and age:</b> United Nations projections for 2026, via <a href="https://www.populationpyramid.net/world/2026/">PopulationPyramid.net</a>.</li>
       <li><b>Height:</b> world averages of 171 cm for men and 159 cm for women, with the typical spread around them, from <a href="https://ourworldindata.org/human-height">Our World in Data</a>. Adults only, so under-20s skip this question. The spread comes mostly from richer countries.</li>
       <li><b>Handedness:</b> 10.6% left-handed and 9.3% mixed, from a <a href="https://research-portal.st-andrews.ac.uk/en/publications/human-handedness-a-meta-analysis/">2020 review of 2.4 million people</a>.</li>
-      <li><b>Blood type:</b> our own average of <a href="https://en.wikipedia.org/wiki/Blood_type_distribution_by_country">national figures for 119 countries</a>, weighted by population.</li>
+      <li><b>Religion:</b> each group’s share of the world in 2020, from <a href="https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/">Pew Research Center</a>. Sikhs, Jains, Baha’is and followers of folk religions are counted together as another religion.</li>
       <li><b>Eye colour (rough):</b> rounded from <a href="https://www.worldatlas.com/society/the-world-s-population-by-eye-color.html">popular worldwide estimates</a>, which disagree with each other.</li>
       <li><b>Hair colour (rough):</b> rounded from <a href="https://www.worldatlas.com/articles/what-percentage-of-the-world-s-population-has-brown-hair.html">popular worldwide estimates</a> too.</li>
-      <li><b>Colour blindness (rough):</b> 5% of men and 0.4% of women. <a href="https://pubmed.ncbi.nlm.nih.gov/22472762/">A 2012 review</a> found about 8% of European men and 4% to 6.5% of Chinese and Japanese men, so 5% is our middle estimate.</li>
+      <li><b>Colour blindness (rough):</b> 5% of men and 0.4% of women. <a href="https://pubmed.ncbi.nlm.nih.gov/22472762/">A 2012 review</a> found about 8% of European men and 4% to 6.5% of Chinese and Japanese men, so 5% is our middle estimate. The dots are a game, not an eye test: screens and lighting change what you see.</li>
+      <li><b>The odd ones (very rough):</b> elbows, ears, apples, sun sneezes and twins use ballpark figures picked for fun. Birthdays assume every day of the year is equally common.</li>
     </ul>
-    <p>Some traits go together. Height and colour blindness are worked out separately for each sex. Eye colour for blond and red hair uses a <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/HairEyeColor.html">1974 survey of 592 American students</a>. Everything else is treated as unrelated, although ancestry links hair, eyes, height and blood type. That can make you look rarer or more common than you are.</p>
+    <p>Some traits go together. Height and colour blindness are worked out separately for each sex. Eye colour for blond and red hair uses a <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/HairEyeColor.html">1974 survey of 592 American students</a>. Everything else is treated as unrelated, although ancestry and where you live link religion, hair, eyes and height. That can make you look rarer or more common than you are.</p>
   </details>
+</div></div></div>
+<div id="controls"><button id="motion"></button><button id="sound"></button></div>
 </main>
 
 <noscript><p>This quiz needs JavaScript to run.</p></noscript>
 <script src="rarity.js"></script>
 <script src="globe.js"></script>
+<script src="dots.js"></script>
+<script src="sound.js"></script>
+<script src="hands.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

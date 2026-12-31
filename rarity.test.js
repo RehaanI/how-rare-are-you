@@ -12,7 +12,8 @@ test('skipping everything matches the whole world', () => {
 
 test("each question's options add back up to everyone it applies to", () => {
   for (const q of QUESTIONS) {
-    const sum = q.options.reduce((s, o) => s + countLike({ [q.id]: o.id }), 0);
+    // Two buttons can mean the same answer, so count each answer once.
+    const sum = [...new Set(q.options.map(o => o.id))].reduce((s, id) => s + countLike({ [q.id]: id }), 0);
     // A height answer only makes sense for adults, so its options add up to adults.
     const everyone = q.id === 'height' ? WORLD - countLike({ age: 'u20' }) : WORLD;
     near(sum / everyone, 1, 0.001);
