@@ -2,7 +2,7 @@
   const { WORLD, QUESTIONS, countLike } = Rarity;
   const $ = id => document.getElementById(id);
 
-  let answers = {}, step = 0, shown = WORLD, ticker = 0, shareText = '', busy = false;
+  let answers = {}, step = 0, shown = WORLD, ticker = 0, shareText = '', busy = false, countdown = 0;
 
   // Two significant figures: the data doesn't deserve more.
   function people(n) {
@@ -135,7 +135,53 @@
     if (answers.age === 'u20') delete answers.height;
     step++;
     if (step < steps().length) glide('card', ask);
-    else glide('slip', finish);
+    else cover().then(() => glide('slip', finish));
+  }
+
+  // The big finish: a silver lid drops over the plate and rattles, then finish() whips it off.
+  async function cover() {
+    if (Motion.still) return;
+    busy = true;
+    scrollTo({ top: 0, behavior: 'smooth' });
+    $('lid').animate([{ opacity: 0, translate: '0 -70vh', scale: 1.5, rotate: '-50deg' }, { opacity: 1, offset: 0.4 }, { opacity: 1, translate: '0 0', scale: 1, rotate: '0deg' }],
+      { duration: 550, easing: 'cubic-bezier(.4, 0, .7, 1)', fill: 'forwards' });
+    await wait(530);
+    Sound.play('lid');
+    $('lid').animate([0, 5, -5, 4, -4, 2, 0].map((r, i) => ({ rotate: `${r}deg`, translate: `${i % 2 ? 4 : -4}px 0` })), { duration: 650 });
+    await wait(700);
+  }
+
+  function reveal(level) {
+    if (Motion.still) return;
+    const lid = $('lid'), { left, top, width } = lid.getBoundingClientRect();
+    const up = lid.animate([{ opacity: 1, translate: '0 0', scale: 1, rotate: '0deg' }, { opacity: 1, offset: 0.7 }, { opacity: 0, translate: '30vw -90vh', scale: 1.7, rotate: '80deg' }],
+      { duration: 900, easing: 'cubic-bezier(.5, 0, .8, .6)' });
+    up.onfinish = () => lid.getAnimations().forEach(a => a.cancel());
+
+    // The rarer you are, the more sprinkles.
+    for (let i = 0; i < 40 + level * 20; i++) {
+      const dot = document.createElement('i'), angle = Math.random() * 2 * Math.PI, far = width * (0.35 + Math.random() * 0.75);
+      const x = Math.cos(angle) * far, y = Math.sin(angle) * far;
+      dot.style.cssText = `left:${left + width / 2}px;top:${top + width / 2}px;background:${['#ffc928', '#ff8fb8', '#5cc9a0', '#6bb8f5', '#fff'][i % 5]};rotate:${Math.random() * 360}deg`;
+      $('burst').append(dot);
+      dot.animate([
+        { translate: '0 0', scale: 0 },
+        { translate: `${x}px ${y}px`, scale: 1.3, offset: 0.35, easing: 'cubic-bezier(.5, 0, 1, .6)' },
+        { translate: `${x * 1.25}px ${y + innerHeight}px`, scale: 1 },
+      ], { duration: 1700 + Math.random() * 1100, delay: 250, easing: 'cubic-bezier(.1, .8, .3, 1)', fill: 'both' }).onfinish = () => dot.remove();
+    }
+  }
+
+  // The percentage tumbles down from 100% to yours.
+  function countDown(share, text) {
+    const label = $('percent'), began = performance.now(), run = ++countdown;
+    (function frame(now) {
+      const t = Math.min(1, Math.max(0, now - began) / 1200);
+      if (run !== countdown) return;
+      if (Motion.still || t === 1) { label.textContent = text; return; }
+      label.textContent = percent(share ** (1 - (1 - t) ** 2));
+      requestAnimationFrame(frame);
+    })(began);
   }
 
   function finish() {
@@ -149,7 +195,7 @@
     Sound.play('done');
     $('doneness').textContent = DONENESS[doneness(share)].name;
     const pc = n < 1 ? 'Roughly 0%' : percent(share);
-    $('percent').textContent = pc;
+    countDown(Math.max(share, 1 / WORLD), pc);
     $('percent').style.setProperty('--length', pc.length);
     if (!picked.length) {
       $('summary').textContent = 'You skipped every question, so you match everyone alive. Order again and answer a few.';
@@ -169,6 +215,7 @@
     $('share-status').textContent = '';
     shareText = `I’m ${DONENESS[doneness(share)].name}: ${n < 1 ? 'one of a kind' : oneIn(share)}. How rare are you?`;
     serve(share, picked.length > 0);
+    reveal(doneness(share));
     $('result-title').focus({ preventScroll: true });
   }
 
@@ -223,7 +270,7 @@
     Motion.toggle();
     labelMotion();
     Globe.wake();
-    if (Motion.still) $('servings').getAnimations({ subtree: true }).forEach(a => a.finish());
+    if (Motion.still) for (const id of ['servings', 'burst', 'lid']) $(id).getAnimations({ subtree: true }).forEach(a => a.finish());
   };
   const labelSound = () => { $('sound').textContent = Sound.on ? 'Turn sound off' : 'Turn sound on'; };
   labelSound();

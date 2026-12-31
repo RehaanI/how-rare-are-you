@@ -14,14 +14,17 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
+html { overflow-x: hidden; } /* with the clip below, the flying lid can't widen the page */
+
 /* Gingham tablecloth */
 body {
+  position: relative;
   margin: 0;
   min-height: 100dvh;
   background: #fffafa url(cloth.svg);
   color: var(--gravy);
   font: 500 1.125rem/1.4 var(--body);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Things on the table, behind everything else */
@@ -42,6 +45,24 @@ body {
 .serving:first-child { left: 47vw; top: 4.5rem; rotate: 196deg; }
 .serving:last-child { left: 46.5vw; bottom: 6rem; rotate: -8deg; }
 .arm { position: absolute; top: 30%; left: -5%; width: 118%; filter: drop-shadow(.7rem .9rem .6rem #5a0a1859); }
+
+/* The silver lid for the big reveal, seen from above */
+#lid {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, #fff 0 3%, #c9ccd3 6%, #7f838d 8%, #0000 8.6%),
+    radial-gradient(circle at 50% 50%, #0003 8%, #0000 14%),
+    radial-gradient(circle at 32% 26%, #fffc, #fff0 34%),
+    radial-gradient(closest-side, #0000 86%, #6f737d 87%, #f6f7f9 89%, #b4b8c1 97%, #7f838d 100%),
+    conic-gradient(from 30deg, #eceef1, #a3a7b1, #f7f8fa, #b4b8c1, #e4e6ea, #969aa5, #f3f4f6, #b9bdc6, #eceef1);
+  box-shadow: 1.2rem 1.8rem 2.2rem #5a0a1880;
+}
+#burst { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+#burst i { position: absolute; width: .5rem; height: 1.1rem; margin: -.55rem -.25rem; border-radius: 1rem; }
 
 /* Late sun from the top left, falling off towards the far corner */
 #light {
@@ -197,7 +218,7 @@ button { font: 700 1.125rem/1.2 var(--body); color: var(--gravy); cursor: pointe
   white-space: nowrap;
   rotate: -3deg;
 }
-.motion #doneness { animation: stamp .35s .35s cubic-bezier(.5, 0, .3, 1) backwards; }
+.motion #doneness { animation: stamp .35s 1.25s cubic-bezier(.5, 0, .3, 1) backwards; }
 @keyframes stamp { from { scale: 1.6; opacity: 0; } }
 #verdict { margin: 0; font-size: 1.3rem; }
 /* Shrinks as the number gets longer (--length is its character count). */

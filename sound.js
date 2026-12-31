@@ -70,6 +70,10 @@
     },
     skip() { note(55, 0.25); },
     back(step) { note(SCALE[Math.min(step, SCALE.length - 1)] - 12, 0.25); },
+    // The lid landing on the plate.
+    lid() {
+      play(clip(0.9, t => Math.exp(-t * 7) * (Math.sin(2 * Math.PI * 620 * t) + 0.5 * Math.sin(2 * Math.PI * 1490 * t) + 0.25 * Math.sin(2 * Math.PI * 2630 * t))), 0.1);
+    },
     // Order up: a counter bell and a sizzle.
     done() {
       play(clip(2, t => Math.exp(-t * 2.6) * (Math.sin(2 * Math.PI * 2093 * t) + 0.4 * Math.sin(2 * Math.PI * 5650 * t) * Math.exp(-t * 4))), 0.16);
