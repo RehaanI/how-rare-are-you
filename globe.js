@@ -54,12 +54,21 @@
 
   const canvas = document.getElementById('globe');
   const ctx = canvas.getContext('2d');
-  let size = 0, lit = dots.length, level = 0, meat = [...MEAT[0]], char = 1, spin = 0, goal = 0, drop = 0, facing = false, frame = 0, last = 0;
+  let size = 0, lit = dots.length, level = 0, meat = [...MEAT[0]], char = 1, spin = 0, goal = 0, drop = 0, facing = false, frame = 0, last = 0, pace = 16, lite = false;
   let turn = -0.3; // longitude facing the viewer
 
   function draw(now) {
     frame = 0;
-    const dt = Math.min(50, now - last);
+    const gap = now - last;
+    if (gap < 10 && !Motion.still) return wake(); // fast screens don't need every frame
+    // On a device that can't keep up, draw fewer pixels and drop the extras.
+    if (gap < 250) pace += (gap - pace) * 0.03;
+    if (pace > 26 && !lite) {
+      lite = true;
+      document.documentElement.classList.add('lite');
+      resize();
+    }
+    const dt = Math.min(50, gap);
     last = now;
     if (facing) {
       turn += (goal + (Motion.still ? 0 : Math.sin(now / 900) * 0.12) - turn) * (Motion.still ? 1 : Math.min(1, dt / 450));
@@ -127,12 +136,13 @@
   }
   function wake() { if (!frame) frame = requestAnimationFrame(draw); }
 
-  new ResizeObserver(() => {
-    const px = canvas.clientWidth * Math.min(2, devicePixelRatio);
+  function resize() {
+    const px = Math.min(lite ? 450 : 900, canvas.clientWidth * Math.min(2, devicePixelRatio));
     if (Math.round(px) === size) return;
     size = canvas.width = canvas.height = Math.round(px);
     wake();
-  }).observe(canvas);
+  }
+  new ResizeObserver(resize).observe(canvas);
   canvas.addEventListener('pointerdown', () => { spin = 0.012; }); // poke it and it spins
 
   window.Globe = {

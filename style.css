@@ -76,7 +76,8 @@ body {
 
 /* Leaf shadows fall on the cloth and plate, but not the pad, so text stays clear. */
 #shade { position: fixed; inset: 0; overflow: hidden; pointer-events: none; opacity: .2; }
-#shade svg { position: absolute; top: 0; width: max(62vw, 34rem); filter: blur(5px); }
+#shade svg { position: absolute; top: 0; width: max(62vw, 34rem); overflow: visible; }
+#shade g { filter: blur(6px); }
 #shade svg:first-child { left: 0; transform-origin: 0 0; }
 #shade svg:last-child { right: 0; transform-origin: 100% 0; }
 
@@ -241,12 +242,13 @@ body[data-screen="quiz"] details { display: none; }
   left: 25%;
   top: 2%;
   width: 50%;
-  overflow: visible;
+  display: flex;
+  justify-content: space-between;
   pointer-events: none;
   transition: opacity .8s;
-  filter: blur(5px);
 }
-#steam path { fill: none; stroke: #fff; stroke-width: 16; stroke-linecap: round; opacity: 0; }
+#steam svg { width: 26%; overflow: visible; opacity: 0; }
+#steam path { fill: none; stroke: #fff; stroke-width: 16; stroke-linecap: round; filter: blur(5px); }
 
 /* .motion is set by motion.js */
 .motion #plate { animation: serve 1.4s cubic-bezier(.16, 1, .3, 1) backwards; }
@@ -255,24 +257,28 @@ body[data-screen="quiz"] details { display: none; }
 .motion #pad { animation: settle .9s .25s cubic-bezier(.16, 1, .3, 1) backwards; }
 @keyframes settle { from { translate: 0 3rem; opacity: 0; } }
 
-.motion #steam path { animation: steam 4s linear infinite; }
-.motion #steam path:nth-child(2) { animation-delay: -1.4s; }
-.motion #steam path:nth-child(3) { animation-delay: -2.7s; }
+.motion #steam svg { animation: steam 4s linear infinite; will-change: transform, opacity; }
+.motion #steam svg:nth-child(2) { animation-delay: -1.4s; }
+.motion #steam svg:nth-child(3) { animation-delay: -2.7s; }
 @keyframes steam {
   from { translate: 0 60px; opacity: 0; }
   40% { opacity: .5; }
   to { translate: 0 -70px; opacity: 0; }
 }
 
-.motion #shade svg { animation: sway 9s ease-in-out infinite alternate; }
+.motion #shade svg { animation: sway 9s ease-in-out infinite alternate; will-change: transform; }
 .motion #shade svg:last-child { animation-duration: 11s; animation-delay: -4s; }
 @keyframes sway { from { transform: rotate(-3deg) scale(1.04); } to { transform: rotate(3.5deg) scale(1.08); } }
 
-.motion #ants svg { animation: march 36s linear infinite, waddle .9s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -4.5s), calc(var(--i) * -.37s); }
+.motion #ants svg { will-change: transform; animation: march 36s linear infinite, waddle .9s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -4.5s), calc(var(--i) * -.37s); }
 @keyframes march { from { translate: 104vw 0; } to { translate: -3.5rem 0; } }
 @keyframes waddle { from { transform: translateY(-2px) rotate(-5deg); } to { transform: translateY(3px) rotate(5deg); } }
-.motion .legs { animation: scuttle .22s linear infinite alternate; transform-origin: 31px 23px; }
+.motion .legs { animation: scuttle .24s steps(2, jump-none) infinite alternate; transform-origin: 31px 23px; }
 @keyframes scuttle { from { transform: skewX(-14deg); } to { transform: skewX(14deg); } }
+
+/* Set by globe.js when a device can't keep up */
+.motion.lite :is(#shade svg, .legs) { animation: none; }
+.lite #steam { display: none; }
 
 .motion #receipt li { animation: print .5s calc(.5s + var(--i) * .08s) cubic-bezier(.16, 1, .3, 1) backwards; }
 @keyframes print { from { opacity: 0; translate: 0 .75rem; } }

@@ -1,8 +1,8 @@
-// Animation on or off: follows the visitor's system setting until they use the switch.
+// Animation is on for everyone, whatever their system setting, until they use the switch.
 (() => {
   let saved = null;
   try { saved = localStorage.getItem('motion'); } catch {} // storage can be blocked
-  let on = saved ? saved === 'on' : !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let on = saved !== 'off';
   const apply = () => document.documentElement.classList.toggle('motion', on);
   apply();
   window.Motion = {
